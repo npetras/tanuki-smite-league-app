@@ -6,8 +6,8 @@ WITH team_results AS (
         m.home_team_score AS score_for,
         m.away_team_score AS score_against
     FROM matches m
-    WHERE m.season_id = 1
-      AND m.division = 'HARPY'
+    WHERE m.season_id = :seasonId
+      AND m.division = :division
       AND m.home_team_score IS NOT NULL
       AND m.away_team_score IS NOT NULL
 
@@ -19,8 +19,8 @@ WITH team_results AS (
         m.away_team_score AS score_for,
         m.home_team_score AS score_against
     FROM matches m
-    WHERE m.season_id = 1
-      AND m.division = 'HARPY'
+    WHERE m.season_id = :seasonId
+      AND m.division = :division
       AND m.home_team_score IS NOT NULL
       AND m.away_team_score IS NOT NULL
 ),
@@ -63,8 +63,8 @@ WITH team_results AS (
                   LEFT JOIN team_results tr
                             ON tr.team_id = t.id
 
-         WHERE t.season_id = 1
-           AND t.division = 'HARPY'
+         WHERE t.season_id = :seasonId
+           AND t.division = :division
 
          GROUP BY t.id, t.name
      )
